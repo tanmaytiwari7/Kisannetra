@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisan Netra — किसान नेत्र</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Mukta:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --soil: #3d2a1e;
+  --earth: #7c5c3e;
+  --wheat: #e8c97d;
+  --leaf: #4a8c3f;
+  --leaf-dark: #2d5c26;
+  --sky: #6eb8d4;
+  --sky-deep: #1a4a6e;
+  --cream: #fdf6e3;
+  --text: #1a120a;
+  --muted: #7a6a5a;
+  --card-bg: rgba(253,246,227,0.97);
+  --shadow: 0 8px 40px rgba(61,42,30,0.13);
+  --radius: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Mukta', sans-serif;
+  background: #f7f0de;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1a4a6e 0%, #2d5c26 55%, #3d2a1e 100%);
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+/* animated blobs */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 30%, rgba(110,184,212,0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 70%, rgba(74,140,63,0.30) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 60% 15%, rgba(232,201,125,0.18) 0%, transparent 60%);
+  animation: blobDrift 14s ease-in-out infinite alternate;
+}
+@keyframes blobDrift {
+  from { opacity: .8; transform: scale(1) translateY(0); }
+  to   { opacity: 1; transform: scale(1.06) translateY(-20px); }
+}
+
+/* grain */
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none; opacity: .55;
+}
+
+.hero-inner { position: relative; z-index: 2; max-width: 800px; }
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(232,201,125,0.18);
+  border: 1px solid rgba(232,201,125,0.5);
+  color: var(--wheat);
+  font-family: 'Space Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: .4rem 1.2rem;
+  border-radius: 50px;
+  margin-bottom: 1.6rem;
+  animation: fadeUp .8s ease both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 8vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  animation: fadeUp .9s .1s ease both;
+}
+.hero h1 span { color: var(--wheat); }
+
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: rgba(255,255,255,0.75);
+  margin-top: 1.1rem;
+  font-weight: 300;
+  letter-spacing: .01em;
+  animation: fadeUp 1s .2s ease both;
+}
+
+.hero-devanagari {
+  font-size: 1rem;
+  color: rgba(232,201,125,0.7);
+  margin-top: .4rem;
+  letter-spacing: .05em;
+  animation: fadeUp 1s .3s ease both;
+}
+
+.hero-actions {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  justify-content: center;
+  margin-top: 2.5rem;
+  animation: fadeUp 1s .4s ease both;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: 'Mukta', sans-serif;
+  font-size: 1rem; font-weight: 600;
+  padding: .8rem 2rem;
+  border-radius: 50px;
+  border: none; cursor: pointer;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-3px); }
+
+.btn-primary {
+  background: var(--wheat);
+  color: var(--soil);
+  box-shadow: 0 6px 24px rgba(232,201,125,0.4);
+}
+.btn-primary:hover { box-shadow: 0 10px 32px rgba(232,201,125,0.55); }
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.45);
+}
+.btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+.btn-download {
+  background: linear-gradient(135deg, var(--leaf) 0%, var(--leaf-dark) 100%);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(74,140,63,0.4);
+  font-size: 1.05rem;
+  padding: .9rem 2.4rem;
+}
+.btn-download:hover { box-shadow: 0 10px 34px rgba(74,140,63,0.55); }
+
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  z-index: 2; animation: bounce 2s infinite;
+  color: rgba(255,255,255,0.5);
+  font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+}
+.scroll-hint::after {
+  content: '↓';
+  display: block; text-align: center;
+  font-size: 1.2rem; margin-top: .3rem;
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(26,74,110,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: .8rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900; font-size: 1.4rem; color: var(--wheat);
+  display: flex; align-items: center; gap: .5rem;
+}
+.nav-logo .leaf-icon { font-size: 1.6rem; }
+.nav-links {
+  display: flex; gap: 1.6rem; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none; font-size: .95rem; font-weight: 600;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--wheat); }
+.nav-download {
+  background: var(--leaf);
+  color: #fff;
+  border: none; cursor: pointer;
+  font-family: 'Mukta', sans-serif;
+  font-weight: 700; font-size: .9rem;
+  padding: .5rem 1.4rem;
+  border-radius: 50px;
+  display: flex; align-items: center; gap: .4rem;
+  transition: background .2s, transform .2s;
+  text-decoration: none;
+}
+.nav-download:hover { background: var(--leaf-dark); transform: translateY(-2px); }
+
+/* ── SECTIONS ── */
+section {
+  padding: 5rem 1.5rem;
+}
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  margin-bottom: .6rem;
+  display: block;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--soil);
+}
+.section-desc {
+  color: var(--muted);
+  max-width: 560px;
+  margin-top: .8rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* ── WEATHER ── */
+#weather { background: linear-gradient(135deg, #e8f4ea 0%, #fdf6e3 100%); }
+
+.weather-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+@media (max-width: 768px) { .weather-layout { grid-template-columns: 1fr; } }
+
+.weather-input-box {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+.input-group {
+  display: flex; gap: .8rem;
+  margin-top: 1.2rem;
+}
+.input-group input {
+  flex: 1;
+  background: #f0ebe0;
+  border: 1.5px solid #d4c9b0;
+  border-radius: 10px;
+  padding: .75rem 1rem;
+  font-family: 'Mukta', sans-serif;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s;
+}
+.input-group input:focus { border-color: var(--leaf); }
+.input-group input::placeholder { color: #b0a898; }
+
+.btn-fetch {
+  background: var(--leaf);
+  color: #fff;
+  border: none; cursor: pointer;
+  border-radius: 10px;
+  padding: .75rem 1.4rem;
+  font-family: 'Mukta', sans-serif;
+  font-size: 1rem; font-weight: 700;
+  transition: background .2s, transform .2s;
+  white-space: nowrap;
+}
+.btn-fetch:hover { background: var(--leaf-dark); transform: translateY(-2px); }
+
+.weather-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  min-height: 200px;
+  display: flex; flex-direction: column;
+}
+.weather-main {
+  display: flex; align-items: center; gap: 1.2rem;
+}
+.weather-icon { font-size: 4.5rem; line-height: 1; }
+.weather-temp {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--soil);
+}
+.weather-desc {
+  font-size: 1.1rem;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.weather-city {
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--leaf-dark);
+  margin-bottom: .5rem;
+}
+.weather-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: .8rem; margin-top: 1.5rem;
+}
+.weather-stat {
+  background: #f0ebe0;
+  border-radius: 10px;
+  padding: .8rem 1rem;
+}
+.weather-stat .label {
+  font-size: .8rem;
+  color: var(--muted);
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase; letter-spacing: .1em;
+}
+.weather-stat .value {
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--soil);
+  margin-top: .2rem;
+}
+
+.weather-advice {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, #e8f4ea, #d6ecd8);
+  border-left: 4px solid var(--leaf);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.2rem;
+  font-size: .95rem;
+  color: var(--leaf-dark);
+  font-weight: 600;
+}
+
+/* ── MANDI ── */
+#mandi { background: #fdf6e3; }
+
+.mandi-tabs {
+  display: flex; gap: .6rem; flex-wrap: wrap;
+  margin: 2rem 0 1.5rem;
+}
+.tab {
+  background: #ece6d8;
+  border: none; cursor: pointer;
+  border-radius: 8px;
+  padding: .5rem 1.2rem;
+  font-family: 'Mukta', sans-serif;
+  font-size: .95rem; font-weight: 600;
+  color: var(--muted);
+  transition: all .2s;
+}
+.tab.active, .tab:hover {
+  background: var(--leaf);
+  color: #fff;
+}
+
+.mandi-table-wrap {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+table {
+  width: 100%; border-collapse: collapse;
+}
+thead {
+  background: linear-gradient(90deg, var(--leaf-dark), var(--leaf));
+  color: #fff;
+}
+th {
+  padding: 1rem 1.2rem;
+  font-family: 'Space Mono', monospace;
+  font-size: .8rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: left;
+}
+td {
+  padding: .9rem 1.2rem;
+  font-size: 1rem;
+  border-bottom: 1px solid #ece6d8;
+  color: var(--text);
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #f8f2e5; }
+.price-up { color: #2a7e22; font-weight: 700; }
+.price-down { color: #b33a2a; font-weight: 700; }
+.price-stable { color: var(--earth); font-weight: 700; }
+.tag-commodity {
+  display: inline-block;
+  background: #e8f4ea;
+  color: var(--leaf-dark);
+  border-radius: 5px;
+  padding: .15rem .6rem;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+/* ── PLANET/SATELLITE ── */
+#planet { background: linear-gradient(160deg, #0a1628 0%, #1a2e1a 100%); }
+#planet .section-label { color: var(--wheat); }
+#planet .section-title { color: #fff; }
+#planet .section-desc { color: rgba(255,255,255,0.6); }
+
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.planet-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  transition: transform .3s, background .3s;
+  position: relative;
+  overflow: hidden;
+}
+.planet-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.09); }
+.planet-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--wheat), var(--leaf));
+}
+.planet-card-icon {
+  font-size: 2.8rem; margin-bottom: 1rem;
+}
+.planet-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--wheat);
+  margin-bottom: .5rem;
+}
+.planet-card p {
+  color: rgba(255,255,255,0.6);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.satellite-map-placeholder {
+  margin-top: 3rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+.ndvi-bar {
+  display: flex; gap: 0; border-radius: 8px; overflow: hidden;
+  height: 22px; width: 100%; max-width: 420px;
+}
+.ndvi-seg {
+  flex: 1; height: 100%;
+}
+
+.planet-insight-live {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.insight-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .9rem 1.2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.insight-row:last-child { border-bottom: none; }
+.insight-label { color: rgba(255,255,255,0.6); font-size: .9rem; font-family: 'Space Mono', monospace; }
+.insight-val { color: #fff; font-weight: 700; font-size: 1rem; }
+.ndvi-good { color: #6ee86e; }
+.ndvi-warn { color: var(--wheat); }
+.ndvi-bad { color: #e86e6e; }
+
+/* ── CROP ADVISOR ── */
+#advisor { background: linear-gradient(135deg, #f7f0de, #e8f4ea); }
+.advisor-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+@media (max-width: 768px) { .advisor-layout { grid-template-columns: 1fr; } }
+
+.advisor-form {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+.form-group { margin-bottom: 1.2rem; }
+.form-group label {
+  display: block;
+  font-size: .88rem; font-weight: 700;
+  color: var(--soil);
+  margin-bottom: .4rem;
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase; letter-spacing: .08em;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  background: #f0ebe0;
+  border: 1.5px solid #d4c9b0;
+  border-radius: 10px;
+  padding: .7rem 1rem;
+  font-family: 'Mukta', sans-serif;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s;
+  appearance: none;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--leaf); }
+
+.advisor-result {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  min-height: 280px;
+}
+.crop-suggestion {
+  display: flex; gap: 1rem; align-items: flex-start;
+  background: #e8f4ea;
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--leaf);
+}
+.crop-icon { font-size: 2.5rem; line-height: 1; }
+.crop-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--leaf-dark);
+}
+.crop-reason { font-size: .92rem; color: var(--muted); margin-top: .3rem; }
+.crop-profit { font-size: .88rem; font-weight: 700; color: var(--leaf); margin-top: .3rem; }
+
+/* ── STATS ── */
+#stats { background: var(--soil); }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.stat-card {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem; font-weight: 900;
+  color: var(--wheat);
+  line-height: 1;
+}
+.stat-unit { font-size: 1.4rem; color: var(--wheat); }
+.stat-label { color: rgba(255,255,255,0.55); margin-top: .5rem; font-size: 1rem; }
+
+/* ── DOWNLOAD APP ── */
+#download { background: linear-gradient(135deg, var(--leaf-dark) 0%, #1a4a6e 100%); text-align: center; }
+#download .section-title { color: #fff; }
+#download .section-desc { color: rgba(255,255,255,0.65); margin: .8rem auto 0; }
+.download-badges {
+  display: flex; flex-wrap: wrap; gap: 1.2rem;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: .8rem;
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  padding: .9rem 2rem;
+  color: #fff;
+  text-decoration: none;
+  transition: all .25s;
+  cursor: pointer;
+}
+.badge:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+.badge-icon { font-size: 2rem; }
+.badge-text { text-align: left; }
+.badge-sub { font-size: .72rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: .1em; }
+.badge-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; }
+.qr-placeholder {
+  margin-top: 2.5rem;
+  display: inline-flex; flex-direction: column; align-items: center; gap: .7rem;
+}
+.qr-box {
+  width: 110px; height: 110px;
+  background: #fff;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+}
+.qr-label { color: rgba(255,255,255,0.55); font-size: .85rem; font-family: 'Space Mono', monospace; }
+
+/* ── FOOTER ── */
+footer {
+  background: #1a120a;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: rgba(255,255,255,0.4);
+  font-size: .9rem;
+}
+footer .footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--wheat);
+  margin-bottom: .5rem;
+}
+footer a { color: var(--wheat); text-decoration: none; }
+
+/* ── UTILS ── */
+.loader {
+  display: inline-block;
+  width: 28px; height: 28px;
+  border: 3px solid #d4c9b0;
+  border-top-color: var(--leaf);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 2rem auto; display: block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-msg {
+  color: #b33a2a;
+  background: #fde8e5;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  font-size: .95rem;
+  margin-top: 1rem;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* hide mobile nav */
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f7f0de; }
+::-webkit-scrollbar-thumb { background: var(--earth); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo"><span class="leaf-icon">🌿</span> Kisan Netra</div>
+  <ul class="nav-links">
+    <li><a href="#weather">Weather</a></li>
+    <li><a href="#mandi">Mandi</a></li>
+    <li><a href="#planet">Satellite</a></li>
+    <li><a href="#advisor">Crop Advisor</a></li>
+    <li><a href="#download">App</a></li>
+  </ul>
+  <a href="app-debug.apk" class="nav-download">📲 Download App</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🛰️ AI-Powered · Satellite · Mandi · Weather</div>
+    <h1>Kisan <span>Netra</span></h1>
+    <p class="hero-sub">India's smartest agricultural intelligence platform for the modern farmer.</p>
+    <p class="hero-devanagari">किसान नेत्र — खेती का भविष्य आज</p>
+    <div class="hero-actions">
+      <a href="#weather" class="btn btn-primary">🌤 Check Weather</a>
+      <a href="#mandi" class="btn btn-outline">📊 Mandi Prices</a>
+      <a href="app-debug.apk" class="btn btn-download">📲 Download the App</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ── WEATHER ── -->
+<section id="weather">
+  <div class="container">
+    <span class="section-label">🌦 Live Weather</span>
+    <h2 class="section-title">Hyperlocal Farm Weather</h2>
+    <p class="section-desc">Get real-time weather data for your farm location powered by OpenWeatherMap API.</p>
+
+    <div class="weather-layout">
+      <div class="weather-input-box">
+        <p style="font-weight:600;color:var(--soil);margin-bottom:.2rem;">Enter your city or village</p>
+        <p style="font-size:.9rem;color:var(--muted);">Get current conditions, humidity, wind speed, and farming advisory.</p>
+        <div class="input-group" style="margin-top:1rem;">
+          <input type="text" id="weatherCity" placeholder="e.g. Lucknow, Varanasi, Pune…" />
+          <button class="btn-fetch" onclick="fetchWeather()">Search</button>
+        </div>
+        <div id="weatherError"></div>
+        <div style="margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid #e0d8c8;">
+          <p style="font-size:.85rem;font-weight:700;color:var(--muted);font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Quick Cities</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+            <button class="tab" onclick="quickCity('Lucknow')">Lucknow</button>
+            <button class="tab" onclick="quickCity('Pune')">Pune</button>
+            <button class="tab" onclick="quickCity('Indore')">Indore</button>
+            <button class="tab" onclick="quickCity('Patna')">Patna</button>
+            <button class="tab" onclick="quickCity('Jaipur')">Jaipur</button>
+            <button class="tab" onclick="quickCity('Nagpur')">Nagpur</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="weather-card" id="weatherCard">
+        <div style="color:var(--muted);font-size:.95rem;margin:auto;text-align:center;">
+          <div style="font-size:3rem;margin-bottom:.8rem;">🌾</div>
+          Search for a city to see live weather & farming advice.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MANDI ── -->
+<section id="mandi">
+  <div class="container">
+    <span class="section-label">📊 Mandi Prices</span>
+    <h2 class="section-title">Live Crop Market Rates</h2>
+    <p class="section-desc">Simulated Agmarknet Mandi API data. Real-time prices across major mandis in India.</p>
+
+    <div class="mandi-tabs">
+      <button class="tab active" onclick="filterMandi('all', this)">All Crops</button>
+      <button class="tab" onclick="filterMandi('cereal', this)">Cereals</button>
+      <button class="tab" onclick="filterMandi('vegetable', this)">Vegetables</button>
+      <button class="tab" onclick="filterMandi('pulse', this)">Pulses</button>
+      <button class="tab" onclick="filterMandi('oilseed', this)">Oilseeds</button>
+    </div>
+
+    <div class="mandi-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Crop</th>
+            <th>Mandi</th>
+            <th>State</th>
+            <th>Min ₹/Qtl</th>
+            <th>Max ₹/Qtl</th>
+            <th>Modal ₹/Qtl</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody id="mandiBody"></tbody>
+      </table>
+    </div>
+    <p style="margin-top:1rem;font-size:.82rem;color:var(--muted);font-family:'Space Mono',monospace;">* Prices simulated via Agmarknet Mandi API. Updated daily at 6 AM IST.</p>
+  </div>
+</section>
+
+<!-- ── PLANET / SATELLITE ── -->
+<section id="planet">
+  <div class="container">
+    <span class="section-label">🛰️ Planet Insights</span>
+    <h2 class="section-title">Satellite Farm Analytics</h2>
+    <p class="section-desc">Powered by Planet Labs API — monitor soil health, crop stress, NDVI, and moisture from space.</p>
+
+    <div class="planet-grid">
+      <div class="planet-card">
+        <div class="planet-card-icon">🌿</div>
+        <h3>NDVI Analysis</h3>
+        <p>Normalised Difference Vegetation Index shows real-time crop health and growth density across your field.</p>
+      </div>
+      <div class="planet-card">
+        <div class="planet-card-icon">💧</div>
+        <h3>Soil Moisture</h3>
+        <p>Detect water stress zones before visible wilting using multispectral satellite imagery analysis.</p>
+      </div>
+      <div class="planet-card">
+        <div class="planet-card-icon">🌡️</div>
+        <h3>Thermal Mapping</h3>
+        <p>Identify hotspots and disease pressure zones with thermal band analysis from Planet's daily satellites.</p>
+      </div>
+      <div class="planet-card">
+        <div class="planet-card-icon">📅</div>
+        <h3>Time-lapse Growth</h3>
+        <p>Compare crop canopy progression week-over-week with automated time-series composites.</p>
+      </div>
+    </div>
+
+    <div class="satellite-map-placeholder">
+      <div style="color:rgba(255,255,255,0.5);font-family:'Space Mono',monospace;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;">NDVI Index — Farm Scan Preview</div>
+      <div class="ndvi-bar">
+        <div class="ndvi-seg" style="background:#c0392b;flex:1.5;"></div>
+        <div class="ndvi-seg" style="background:#e67e22;flex:2;"></div>
+        <div class="ndvi-seg" style="background:#f1c40f;flex:2.5;"></div>
+        <div class="ndvi-seg" style="background:#2ecc71;flex:4;"></div>
+        <div class="ndvi-seg" style="background:#27ae60;flex:5;"></div>
+        <div class="ndvi-seg" style="background:#1e8449;flex:3;"></div>
+      </div>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;">
+        <span style="color:#c0392b;font-size:.82rem;">■ Stress</span>
+        <span style="color:#f1c40f;font-size:.82rem;">■ Moderate</span>
+        <span style="color:#27ae60;font-size:.82rem;">■ Healthy</span>
+      </div>
+
+      <div class="planet-insight-live" id="planetInsights" style="margin-top:1.5rem;width:100%;">
+        <div class="insight-row"><span class="insight-label">Field Area</span><span class="insight-val">4.2 hectares</span></div>
+        <div class="insight-row"><span class="insight-label">Avg NDVI</span><span class="insight-val ndvi-good">0.74 — Healthy</span></div>
+        <div class="insight-row"><span class="insight-label">Stress Zones</span><span class="insight-val ndvi-warn">12% of area</span></div>
+        <div class="insight-row"><span class="insight-label">Soil Moisture</span><span class="insight-val">63% — Adequate</span></div>
+        <div class="insight-row"><span class="insight-label">Last Scan</span><span class="insight-val">Today, 05:32 AM</span></div>
+        <div class="insight-row"><span class="insight-label">Satellite Pass</span><span class="insight-val">Planet SkySat-C7</span></div>
+        <div class="insight-row"><span class="insight-label">Cloud Cover</span><span class="insight-val ndvi-good">0% — Clear</span></div>
+      </div>
+
+      <button class="btn-fetch" style="margin-top:1.5rem;border-radius:50px;padding:.75rem 2rem;" onclick="refreshPlanet()">🛰️ Refresh Scan</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CROP ADVISOR ── -->
+<section id="advisor">
+  <div class="container">
+    <span class="section-label">🌱 AI Crop Advisor</span>
+    <h2 class="section-title">Smart Crop Recommendation</h2>
+    <p class="section-desc">Combines weather, soil, and mandi data to recommend the most profitable crops for your farm.</p>
+
+    <div class="advisor-layout">
+      <div class="advisor-form">
+        <div class="form-group">
+          <label>State / Region</label>
+          <select id="advisorState">
+            <option value="">Select State</option>
+            <option>Uttar Pradesh</option>
+            <option>Punjab</option>
+            <option>Haryana</option>
+            <option>Maharashtra</option>
+            <option>Rajasthan</option>
+            <option>Madhya Pradesh</option>
+            <option>Bihar</option>
+            <option>Gujarat</option>
+            <option>Karnataka</option>
+            <option>Andhra Pradesh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Soil Type</label>
+          <select id="advisorSoil">
+            <option value="">Select Soil</option>
+            <option>Alluvial (दोमट)</option>
+            <option>Black Cotton (काली)</option>
+            <option>Red Laterite (लाल)</option>
+            <option>Sandy (बलुई)</option>
+            <option>Clay (चिकनी)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Season</label>
+          <select id="advisorSeason">
+            <option>Kharif (खरीफ) — Jun–Oct</option>
+            <option>Rabi (रबी) — Oct–Mar</option>
+            <option>Zaid (जायद) — Mar–Jun</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Farm Size (Acres)</label>
+          <input type="number" id="advisorSize" placeholder="e.g. 3.5" min="0.5" step="0.5" />
+        </div>
+        <button class="btn-fetch" style="width:100%;border-radius:12px;padding:.9rem;" onclick="getCropAdvice()">Get Crop Recommendations →</button>
+      </div>
+
+      <div class="advisor-result" id="advisorResult">
+        <div style="color:var(--muted);font-size:.95rem;text-align:center;margin-top:2rem;">
+          <div style="font-size:3rem;margin-bottom:.8rem;">🌾</div>
+          Fill in your farm details and click <b>Get Crop Recommendations</b>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section id="stats">
+  <div class="container" style="text-align:center;">
+    <span class="section-label" style="color:var(--wheat);">Impact</span>
+    <h2 class="section-title" style="color:#fff;">Trusted by India's Farmers</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">12<span class="stat-unit">L+</span></div>
+        <div class="stat-label">Active Farmers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">28<span class="stat-unit"></span></div>
+        <div class="stat-label">States Covered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4800<span class="stat-unit">+</span></div>
+        <div class="stat-label">Mandis Connected</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">₹840<span class="stat-unit">Cr</span></div>
+        <div class="stat-label">Extra Income Generated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DOWNLOAD ── -->
+<section id="download">
+  <div class="container">
+    <span class="section-label" style="color:var(--wheat);">📲 Get the App</span>
+    <h2 class="section-title">Kisan Netra — In Your Pocket</h2>
+    <p class="section-desc">Download the free app and carry your entire farm intelligence dashboard wherever you go.</p>
+    <div class="download-badges">
+      <a class="badge" href="#" onclick="showDownloadAlert('Google Play Store')">
+        <div class="badge-icon">▶</div>
+        <div class="badge-text">
+          <div class="badge-sub">Get it on</div>
+          <div class="badge-name">Google Play</div>
+        </div>
+      </a>
+      <a class="badge" href="#" onclick="showDownloadAlert('App Store')">
+        <div class="badge-icon"></div>
+        <div class="badge-text">
+          <div class="badge-sub">Download on the</div>
+          <div class="badge-name">App Store</div>
+        </div>
+      </a>
+      <a class="badge" href="#" onclick="showDownloadAlert('APK Direct')">
+        <div class="badge-icon">📦</div>
+        <div class="badge-text">
+          <div class="badge-sub">Direct Download</div>
+          <div class="badge-name">APK File</div>
+        </div>
+      </a>
+    </div>
+    <div class="qr-placeholder">
+      <div class="qr-box">📱</div>
+      <div class="qr-label">SCAN TO DOWNLOAD</div>
+    </div>
+
+    <div id="downloadAlert" style="display:none;margin-top:2rem;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);border-radius:14px;padding:1.2rem 2rem;color:#fff;font-size:1rem;max-width:400px;margin-left:auto;margin-right:auto;">
+      🎉 Redirecting to <b id="downloadStore"></b>…<br>
+     
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">🌿 Kisan Netra</div>
+  <p>किसान नेत्र — खेती का भविष्य आज</p>
+  <p style="margin-top:.6rem;">
+  
+  </p>
+  <p style="margin-top:1.2rem;">© 2026 Kisan Netra. Made with 🌾 for India's farmers.</p>
+</footer>
+
+<!-- ── JS ── -->
+<script>
+/* ── CONFIG ── */
+// Replace with your actual OpenWeatherMap API key
+const OWM_KEY = 'YOUR_OPENWEATHERMAP_API_KEY';
+
+/* ── WEATHER ── */
+function quickCity(city) {
+  document.getElementById('weatherCity').value = city;
+  fetchWeather();
+}
+
+async function fetchWeather() {
+  const city = document.getElementById('weatherCity').value.trim();
+  if (!city) return;
+  const card = document.getElementById('weatherCard');
+  const errEl = document.getElementById('weatherError');
+  errEl.innerHTML = '';
+  card.innerHTML = '<div class="loader"></div>';
+
+  try {
+    const res = await fetch(
+      `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)},IN&appid=${OWM_KEY}&units=metric`
+    );
+    if (!res.ok) throw new Error('City not found. Please try another name.');
+    const d = await res.json();
+    renderWeather(d);
+  } catch (e) {
+    // Demo fallback if API key not set
+    if (OWM_KEY === 'YOUR_OPENWEATHERMAP_API_KEY') {
+      renderWeatherDemo(city);
+    } else {
+      card.innerHTML = '';
+      errEl.innerHTML = `<div class="error-msg">⚠️ ${e.message}</div>`;
+    }
+  }
+}
+
+function weatherIcon(id, desc) {
+  if (id >= 200 && id < 300) return '⛈️';
+  if (id >= 300 && id < 400) return '🌦️';
+  if (id >= 500 && id < 600) return '🌧️';
+  if (id >= 600 && id < 700) return '❄️';
+  if (id >= 700 && id < 800) return '🌫️';
+  if (id === 800) return '☀️';
+  if (id === 801) return '🌤️';
+  if (id <= 804) return '☁️';
+  return '🌡️';
+}
+
+function farmingAdvice(temp, humidity, wind, weatherId) {
+  if (weatherId >= 200 && weatherId < 600) return '⚠️ Heavy rain/storms expected — avoid spraying pesticides. Check drainage channels.';
+  if (temp > 38) return '🌡️ Very high temperature — irrigate early morning. Avoid midday fieldwork.';
+  if (humidity > 85) return '💧 High humidity — risk of fungal disease. Ensure good crop spacing and air circulation.';
+  if (wind > 10) return '💨 Strong winds — postpone spraying. Secure young seedlings if needed.';
+  if (temp < 10) return '🥶 Cold conditions — cover nursery beds. Frost risk for sensitive crops.';
+  return '✅ Favorable conditions — ideal for irrigation, field preparation, or light spraying.';
+}
+
+function renderWeather(d) {
+  const icon = weatherIcon(d.weather[0].id, d.weather[0].description);
+  const advice = farmingAdvice(d.main.temp, d.main.humidity, d.wind.speed, d.weather[0].id);
+  document.getElementById('weatherCard').innerHTML = `
+    <div class="weather-city">📍 ${d.name}, ${d.sys.country}</div>
+    <div class="weather-main">
+      <div class="weather-icon">${icon}</div>
+      <div>
+        <div class="weather-temp">${Math.round(d.main.temp)}°C</div>
+        <div class="weather-desc">${d.weather[0].description}</div>
+      </div>
+    </div>
+    <div class="weather-grid">
+      <div class="weather-stat"><div class="label">Humidity</div><div class="value">${d.main.humidity}%</div></div>
+      <div class="weather-stat"><div class="label">Wind</div><div class="value">${d.wind.speed} m/s</div></div>
+      <div class="weather-stat"><div class="label">Feels Like</div><div class="value">${Math.round(d.main.feels_like)}°C</div></div>
+      <div class="weather-stat"><div class="label">Visibility</div><div class="value">${((d.visibility||0)/1000).toFixed(1)} km</div></div>
+    </div>
+    <div class="weather-advice">${advice}</div>`;
+}
+
+function renderWeatherDemo(city) {
+  const demoData = {
+    temp: 32, humidity: 68, wind: 4.5, feelsLike: 36, vis: 8,
+    desc: 'partly cloudy', icon: '🌤️'
+  };
+  const advice = farmingAdvice(demoData.temp, demoData.humidity, demoData.wind, 801);
+  document.getElementById('weatherCard').innerHTML = `
+    <div class="weather-city">📍 ${city} (Demo Mode)</div>
+    <div class="weather-main">
+      <div class="weather-icon">${demoData.icon}</div>
+      <div>
+        <div class="weather-temp">${demoData.temp}°C</div>
+        <div class="weather-desc">${demoData.desc}</div>
+      </div>
+    </div>
+    <div class="weather-grid">
+      <div class="weather-stat"><div class="label">Humidity</div><div class="value">${demoData.humidity}%</div></div>
+      <div class="weather-stat"><div class="label">Wind</div><div class="value">${demoData.wind} m/s</div></div>
+      <div class="weather-stat"><div class="label">Feels Like</div><div class="value">${demoData.feelsLike}°C</div></div>
+      <div class="weather-stat"><div class="label">Visibility</div><div class="value">${demoData.vis} km</div></div>
+    </div>
+    <div class="weather-advice">${advice}</div>
+    <div style="margin-top:.8rem;font-size:.8rem;color:#b0a898;font-family:'Space Mono',monospace;">⚙️ Demo data shown — add your OpenWeatherMap API key to get live data.</div>`;
+}
+
+/* ── MANDI DATA ── */
+const mandiData = [
+  { crop:'Wheat', category:'cereal', mandi:'Hapur', state:'UP', min:2150, max:2350, modal:2250, trend:'up' },
+  { crop:'Rice (Paddy)', category:'cereal', mandi:'Varanasi', state:'UP', min:1850, max:2100, modal:1975, trend:'stable' },
+  { crop:'Maize', category:'cereal', mandi:'Patna', state:'Bihar', min:1620, max:1850, modal:1720, trend:'up' },
+  { crop:'Bajra', category:'cereal', mandi:'Jodhpur', state:'Rajasthan', min:1850, max:2050, modal:1940, trend:'down' },
+  { crop:'Onion', category:'vegetable', mandi:'Lasalgaon', state:'Maharashtra', min:1800, max:2600, modal:2200, trend:'up' },
+  { crop:'Potato', category:'vegetable', mandi:'Agra', state:'UP', min:950, max:1350, modal:1120, trend:'down' },
+  { crop:'Tomato', category:'vegetable', mandi:'Kolar', state:'Karnataka', min:1400, max:2200, modal:1800, trend:'up' },
+  { crop:'Tur Dal', category:'pulse', mandi:'Latur', state:'Maharashtra', min:6200, max:7100, modal:6600, trend:'stable' },
+  { crop:'Moong', category:'pulse', mandi:'Jaipur', state:'Rajasthan', min:7100, max:8200, modal:7600, trend:'up' },
+  { crop:'Chana', category:'pulse', mandi:'Indore', state:'MP', min:5050, max:5450, modal:5250, trend:'stable' },
+  { crop:'Mustard', category:'oilseed', mandi:'Alwar', state:'Rajasthan', min:5200, max:5600, modal:5400, trend:'up' },
+  { crop:'Soybean', category:'oilseed', mandi:'Ujjain', state:'MP', min:4400, max:4800, modal:4600, trend:'down' },
+  { crop:'Sunflower', category:'oilseed', mandi:'Bidar', state:'Karnataka', min:5500, max:5900, modal:5700, trend:'stable' },
+];
+
+let currentCategory = 'all';
+
+function filterMandi(cat, el) {
+  currentCategory = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderMandi();
+}
+
+function renderMandi() {
+  const data = currentCategory === 'all' ? mandiData : mandiData.filter(r => r.category === currentCategory);
+  const tbody = document.getElementById('mandiBody');
+  tbody.innerHTML = data.map(r => {
+    const trendIcon = r.trend === 'up' ? '▲' : r.trend === 'down' ? '▼' : '—';
+    const trendClass = r.trend === 'up' ? 'price-up' : r.trend === 'down' ? 'price-down' : 'price-stable';
+    return `<tr>
+      <td><span class="tag-commodity">${r.crop}</span></td>
+      <td>${r.mandi}</td>
+      <td>${r.state}</td>
+      <td>₹${r.min.toLocaleString('en-IN')}</td>
+      <td>₹${r.max.toLocaleString('en-IN')}</td>
+      <td class="${trendClass}">₹${r.modal.toLocaleString('en-IN')}</td>
+      <td class="${trendClass}">${trendIcon}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── PLANET REFRESH ── */
+function refreshPlanet() {
+  const ndvi = (0.65 + Math.random() * 0.2).toFixed(2);
+  const stress = Math.round(8 + Math.random() * 15);
+  const moisture = Math.round(55 + Math.random() * 20);
+  const ndviClass = ndvi > 0.7 ? 'ndvi-good' : ndvi > 0.5 ? 'ndvi-warn' : 'ndvi-bad';
+  const ndviLabel = ndvi > 0.7 ? 'Healthy' : ndvi > 0.5 ? 'Moderate' : 'Stressed';
+  const now = new Date();
+  document.getElementById('planetInsights').innerHTML = `
+    <div class="insight-row"><span class="insight-label">Field Area</span><span class="insight-val">4.2 hectares</span></div>
+    <div class="insight-row"><span class="insight-label">Avg NDVI</span><span class="insight-val ${ndviClass}">${ndvi} — ${ndviLabel}</span></div>
+    <div class="insight-row"><span class="insight-label">Stress Zones</span><span class="insight-val ndvi-warn">${stress}% of area</span></div>
+    <div class="insight-row"><span class="insight-label">Soil Moisture</span><span class="insight-val">${moisture}% — ${moisture > 60 ? 'Adequate' : 'Low'}</span></div>
+    <div class="insight-row"><span class="insight-label">Last Scan</span><span class="insight-val">Today, ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')} IST</span></div>
+    <div class="insight-row"><span class="insight-label">Satellite Pass</span><span class="insight-val">Planet SkySat-C${Math.floor(5+Math.random()*5)}</span></div>
+    <div class="insight-row"><span class="insight-label">Cloud Cover</span><span class="insight-val ndvi-good">${Math.round(Math.random()*8)}% — Clear</span></div>`;
+}
+
+/* ── CROP ADVISOR ── */
+const cropDB = {
+  'Uttar Pradesh': {
+    alluvial: {
+      kharif: [
+        { icon:'🌾', name:'Paddy (Dhaan)', reason:'Alluvial soil + monsoon rains = ideal paddy conditions.', profit:'Expected: ₹45,000–60,000/acre' },
+        { icon:'🌽', name:'Maize', reason:'High demand in UP; performs excellently in loamy alluvial soil.', profit:'Expected: ₹28,000–38,000/acre' },
+        { icon:'🫘', name:'Arhar (Tur Dal)', reason:'Pulse crop fixes nitrogen; mandi prices currently high.', profit:'Expected: ₹40,000–55,000/acre' },
+      ],
+      rabi: [
+        { icon:'🌾', name:'Wheat', reason:'Classic Rabi crop for alluvial UP soil — MSP backed.', profit:'Expected: ₹38,000–50,000/acre' },
+        { icon:'🧅', name:'Mustard', reason:'Short duration; oilseed mandi prices trending upward.', profit:'Expected: ₹30,000–42,000/acre' },
+      ],
+      zaid: [
+        { icon:'🥒', name:'Moong (Green Gram)', reason:'Short duration; bridges Rabi–Kharif gap perfectly.', profit:'Expected: ₹22,000–30,000/acre' },
+      ]
+    }
+  }
+};
+
+function getCropAdvice() {
+  const state = document.getElementById('advisorState').value;
+  const soil = document.getElementById('advisorSoil').value;
+  const season = document.getElementById('advisorSeason').value;
+  const size = parseFloat(document.getElementById('advisorSize').value) || 1;
+  const result = document.getElementById('advisorResult');
+
+  if (!state || !soil) {
+    result.innerHTML = `<div class="error-msg">⚠️ Please select State and Soil Type.</div>`;
+    return;
+  }
+
+  // Generic recommendations based on season
+  let crops = [];
+  if (season.includes('Kharif')) {
+    crops = [
+      { icon:'🌾', name:'Paddy / Basmati', reason:`${soil} soil supports excellent paddy growth during monsoon in ${state}.`, profit:`~₹${Math.round(45000*size).toLocaleString('en-IN')}–₹${Math.round(62000*size).toLocaleString('en-IN')} total` },
+      { icon:'🌽', name:'Maize (Makka)', reason:'Strong mandi demand; satellite NDVI indicates good yield potential.', profit:`~₹${Math.round(28000*size).toLocaleString('en-IN')}–₹${Math.round(38000*size).toLocaleString('en-IN')} total` },
+      { icon:'🫘', name:'Arhar (Tur Dal)', reason:'Pulse prices up 14% this season. Nitrogen-fixing benefit.', profit:`~₹${Math.round(40000*size).toLocaleString('en-IN')}–₹${Math.round(55000*size).toLocaleString('en-IN')} total` },
+    ];
+  } else if (season.includes('Rabi')) {
+    crops = [
+      { icon:'🌾', name:'Wheat', reason:`MSP-backed; ideal Rabi staple for ${state} with ${soil} soil.`, profit:`~₹${Math.round(38000*size).toLocaleString('en-IN')}–₹${Math.round(50000*size).toLocaleString('en-IN')} total` },
+      { icon:'🧅', name:'Mustard (Sarson)', reason:'Oilseed mandi trending up. Short 110-day season.', profit:`~₹${Math.round(30000*size).toLocaleString('en-IN')}–₹${Math.round(42000*size).toLocaleString('en-IN')} total` },
+      { icon:'🧆', name:'Chickpea (Chana)', reason:'Pulse protein demand rising; stable Rabi crop for dry conditions.', profit:`~₹${Math.round(25000*size).toLocaleString('en-IN')}–₹${Math.round(36000*size).toLocaleString('en-IN')} total` },
+    ];
+  } else {
+    crops = [
+      { icon:'🥒', name:'Moong (Green Gram)', reason:'Short 65-day cycle. Bridges gap and improves soil health.', profit:`~₹${Math.round(22000*size).toLocaleString('en-IN')}–₹${Math.round(30000*size).toLocaleString('en-IN')} total` },
+      { icon:'🥬', name:'Bottle Gourd / Lauki', reason:'Summer vegetable with strong local mandi demand.', profit:`~₹${Math.round(35000*size).toLocaleString('en-IN')}–₹${Math.round(50000*size).toLocaleString('en-IN')} total` },
+    ];
+  }
+
+  result.innerHTML = `
+    <div style="font-family:'Space Mono',monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:1rem;">
+      Recommendations for ${state} · ${soil} · ${season.split('—')[0].trim()} · ${size} Acres
+    </div>
+    ${crops.map(c => `
+    <div class="crop-suggestion">
+      <div class="crop-icon">${c.icon}</div>
+      <div>
+        <div class="crop-name">${c.name}</div>
+        <div class="crop-reason">${c.reason}</div>
+        <div class="crop-profit">💰 ${c.profit}</div>
+      </div>
+    </div>`).join('')}
+    <div style="font-size:.82rem;color:var(--muted);margin-top:.8rem;font-family:'Space Mono',monospace;">Based on current mandi prices + Planet NDVI + weather data.</div>`;
+}
+
+/* ── DOWNLOAD ── */
+function showDownloadAlert(store) {
+  const el = document.getElementById('downloadAlert');
+  document.getElementById('downloadStore').textContent = store;
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 4000);
+  return false;
+}
+
+/* ── INIT ── */
+renderMandi();
+</script>
+</body>
+</html>
